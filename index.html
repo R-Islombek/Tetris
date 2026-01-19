@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tetris O'yini</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> JavaScript Tetris</h1>
+            <p class="subtitle">Klassik tetris o'yini - JavaScript-da yaratilgan</p>
+        </header>
+        
+        <div class="game-area">
+            <div class="left-panel">
+                <div class="game-board">
+                    <canvas id="tetris" width="300" height="600"></canvas>
+                    <div class="game-overlay" id="gameOverlay">
+                        <h2 id="gameStatus">O'yin To'xtatilgan</h2>
+                        <button id="startBtn" class="btn"><i class="fas fa-play"></i> O'yinni Boshlash</button>
+                        <button id="pauseBtn" class="btn"><i class="fas fa-pause"></i> Pauza</button>
+                        <button id="restartBtn" class="btn"><i class="fas fa-redo"></i> Qayta Boshlash</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="score-panel">
+                    <h2><i class="fas fa-chart-line"></i> Hisob</h2>
+                    <div class="score-item">
+                        <span class="label">Daraja:</span>
+                        <span id="level" class="value">1</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Xatolar:</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Tozalangan qatorlar:</span>
+                        <span id="lines" class="value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Keyingi figura:</span>
+                        <canvas id="nextPiece" width="120" height="120"></canvas>
+                    </div>
+                </div>
+                
+                <div class="controls-panel">
+                    <h2><i class="fas fa-gamepad"></i> Boshqaruvlar</h2>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <span class="key"><i class="fas fa-arrow-left"></i> Chap</span>
+                            <span class="action">Chapga harakat</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key"><i class="fas fa-arrow-right"></i> O'ng</span>
+                            <span class="action">O'ngga harakat</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key"><i class="fas fa-arrow-down"></i> Pastga</span>
+                            <span class="action">Tezlashtirish</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key"><i class="fas fa-arrow-up"></i> Yuqori</span>
+                            <span class="action">Aylantirish</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">P</span>
+                            <span class="action">Pauza</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">Space</span>
+                            <span class="action">To'g'ridan-to'g'ri tushirish</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h2><i class="fas fa-info-circle"></i> Qo'llanma</h2>
+                    <p>Figuralarni to'g'ri joylashtirib, qatorlarni to'ldiring. Har bir to'ldirilgan qator yo'qoladi va sizga ball beradi. Qanchalik ko'p qator to'ldirsangiz, balangiz shuncha ortadi.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>JavaScript Tetris &copy; 2023 | 
+                <span id="highScoreLabel">Yuqori natija: <span id="highScore">0</span></span> | 
+                <button id="soundToggle" class="btn-icon"><i class="fas fa-volume-up"></i> Ovoz</button>
+            </p>
+        </footer>
+    </div>
+    
+    <script src="./js/main.js"></script>
+</body>
+</html>
